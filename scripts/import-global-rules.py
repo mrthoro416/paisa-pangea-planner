@@ -35,7 +35,7 @@ for key, old in legacy["records"].items():
 data = {
     "workbook": source.name, "sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
     "attribution": "TravelRequirements.info — Entry Requirements Dataset v1.3.0, AXG Sp. z o.o., https://travelrequirements.info/data/ (CC BY 4.0)",
-    "modified": "2026-10-22", "passports": passports, "records": records,
+    "modified": "2026-10-22", "checked": sys.argv[2] if len(sys.argv) > 2 else None, "passports": passports, "records": records,
     "sources": table("Sources", "destination_slug"),
     "dictionary": table("Data Dictionary", "Field / raw requirement"),
     "colombian_conflicts": conflicts,

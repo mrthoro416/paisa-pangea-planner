@@ -5,7 +5,7 @@ import { isHomeCountry, categoryMeta, maxStayText } from "@/lib/entry";
 import { formatVerified } from "@/lib/filters";
 import { ClimateCard } from "@/components/ClimateCard";
 import { usePassportPref } from "@/lib/passport-pref";
-import { resolveVisaCountry } from "@/lib/visa-rules";
+import { MATRIX_INFO, resolveVisaCountry } from "@/lib/visa-rules";
 import { Button } from "@/components/ui/button";
 import { useLang } from "@/lib/i18n";
 
@@ -244,6 +244,7 @@ function Content({ country, onClose }: { country: CountryEntry; onClose: () => v
         {rule.source_as_of && (
           <Row k={t("Source date")} v={formatVerified(rule.source_as_of, lang)} mono />
         )}
+        <Row k={t("Last checked for updates")} v={formatVerified(MATRIX_INFO.checked, lang)} mono />
         {rule.source_dataset && (
           <p className="py-3 break-words text-xs text-muted-foreground">
             {t("Source")}: {rule.source_dataset}

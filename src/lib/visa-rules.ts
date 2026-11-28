@@ -78,6 +78,8 @@ export const MATRIX_INFO = {
   missingPairs: 0,
   attribution: matrix.attribution,
   modified: matrix.modified,
+  /** Date Paisa Planner last compared the app data with the publisher's latest release. */
+  checked: (matrix as { checked?: string }).checked ?? matrix.modified,
   sourceCount: matrix.source_count,
   conflictCount: Object.keys(matrix.colombian_conflicts).length,
 };

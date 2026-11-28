@@ -155,7 +155,7 @@ function Coverage() {
           </p>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
             {t("Dataset-derived guidance, not individually verified against official authorities.")}{" "}
-            {t("Source date")}: {MATRIX_INFO.modified}.
+            {t("Source date")}: {MATRIX_INFO.modified}. {t("Last checked for updates")}: {MATRIX_INFO.checked}. {t("Rules can change; check again before booking.")}
           </p>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
             {t("Passport-specific document requirements are not available in this workbook.")}

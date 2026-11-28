@@ -6,11 +6,12 @@ import { VIBES, type VibeKey } from "@/lib/vibes";
 const VIBE_ICONS = { beach: Palmtree, ski: MountainSnow, culture: Drama, nature: Trees } as const;
 import { useTheme } from "@/hooks/use-theme";
 import { useLang } from "@/lib/i18n";
+import { MATRIX_INFO } from "@/lib/visa-rules";
 import { LanguagePrompt } from "@/components/LanguagePrompt";
 import { PassportPrompt, PassportSelector } from "@/components/PassportPicker";
 import { useVisaCountries } from "@/lib/use-visa-countries";
 import { type CountryEntry } from "@/data/countries";
-import { FILTERS, filterByKey, isAccessible, type FilterKey } from "@/lib/filters";
+import { FILTERS, filterByKey, formatVerified, isAccessible, type FilterKey } from "@/lib/filters";
 import { GlobeMap, type GlobeHandle } from "@/components/GlobeMap";
 import { PassportHUD } from "@/components/PassportHUD";
 import { FilterBar } from "@/components/FilterBar";
@@ -166,7 +167,7 @@ function Index() {
           </div>
         </div>
         <a href="/coverage" className="mono hidden text-faint hover:text-muted-foreground lg:block">
-          {t("View coverage")}
+          {t("View coverage")} · {t("Updated")} {formatVerified(MATRIX_INFO.checked, lang)}
         </a>
       </div>
 
